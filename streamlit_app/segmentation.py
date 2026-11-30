@@ -1,12 +1,12 @@
-# prediction.py
 import pandas as pd
+import numpy as np
 import joblib
 import json
 import os
 
-# --- Robust Path Resolution ---
+# --- Paths ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_DIR, "..", "models")
+MODEL_DIR = os.path.join(BASE_DIR, "..", "models")  # adjust if needed
 
 # Load GBM model and features
 gb_model = joblib.load(os.path.join(MODEL_DIR, "gb_churn_model.joblib"))
