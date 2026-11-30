@@ -1,12 +1,17 @@
+# prediction.py
 import pandas as pd
-import numpy as np
 import joblib
 import json
 import os
 
-# --- Paths ---
+# --- Robust Path Resolution ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_DIR, "..", "models")  # adjust if needed
+MODEL_DIR = os.path.join(BASE_DIR, "..", "models")
+
+# Load GBM model and features
+gb_model = joblib.load(os.path.join(MODEL_DIR, "gb_churn_model.joblib"))
+with open(os.path.join(MODEL_DIR, "gb_features.json"), "r") as f:
+    gb_features = json.load(f)
 
 # --- Load saved models and files ---
 kmeans_model = joblib.load(os.path.join(MODEL_DIR, "kmeans_segmentation_model.joblib"))
