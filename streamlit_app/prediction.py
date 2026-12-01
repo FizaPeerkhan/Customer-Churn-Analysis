@@ -14,13 +14,15 @@ pipeline = joblib.load(MODEL_PATH)
 def predict_churn(input_data) -> dict:
     """
     Predict churn using the saved sklearn Pipeline.
-    Smartly accepts either a pandas DataFrame or a dictionary.
+    Smartly handles dict, pandas Series, or pandas DataFrame.
     """
-    # 1. Convert to DataFrame ONLY if it's a dictionary
+    # 1. Ensure we always have a proper 2D DataFrame
     if isinstance(input_data, dict):
         input_df = pd.DataFrame([input_data])
+    elif isinstance(input_data, pd.Series):
+        input_df = pd.DataFrame([input_data])
     else:
-        input_df = input_data  # Already a DataFrame, use it directly!
+        input_df = input_data  # It's already a DataFrame, use it directly!
     
     # 2. Let the pipeline do ALL the preprocessing and prediction automatically
     pred_class = pipeline.predict(input_df)[0]
