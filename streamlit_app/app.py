@@ -20,7 +20,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# --- Premium Netflix Styling ---
+# --- Premium & Mobile-Friendly Netflix Styling ---
 st.markdown("""
 <style>
     /* Base Typography */
@@ -76,24 +76,23 @@ st.markdown("""
     }
     
     /* Result Messages */
-    .success-message {
-        background: linear-gradient(145deg, #1a2a1a 0%, #141414 100%);
-        border: 1px solid #1DB954;
+    .success-message, .info-message {
         border-radius: 12px;
         padding: 20px;
         margin: 16px 0;
+    }
+    .success-message {
+        background: linear-gradient(145deg, #1a2a1a 0%, #141414 100%);
+        border: 1px solid #1DB954;
     }
     .info-message {
         background: linear-gradient(145deg, #1a1a2a 0%, #141414 100%);
         border: 1px solid #007BFF;
-        border-radius: 12px;
-        padding: 20px;
-        margin: 16px 0;
     }
     
     /* Enhanced Tabs */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 12px;
+        gap: 8px;
         background-color: #141414;
         padding: 6px;
         border-radius: 12px;
@@ -103,27 +102,23 @@ st.markdown("""
         height: 50px;
         background-color: #222;
         border-radius: 8px;
-        padding: 0px 24px;
+        padding: 0px 16px;
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         color: #aaa;
         transition: all 0.3s ease;
-    }
-    .stTabs [data-baseweb="tab"]:hover {
-        background-color: #333;
-        color: #fff;
     }
     .stTabs [aria-selected="true"] {
         background: #E50914 !important;
         color: white !important;
-        box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
     }
     
-    /* Form Inputs Styling */
+    /* Touch-Friendly Form Inputs */
     .stSelectbox > div > div, .stNumberInput > div > div {
         background-color: #222 !important;
         border: 1px solid #444 !important;
         color: white !important;
+        min-height: 48px !important; /* Larger tap target for mobile */
     }
     .stSelectbox > div > div:hover, .stNumberInput > div > div:hover {
         border-color: #E50914 !important;
@@ -134,17 +129,21 @@ st.markdown("""
         background: linear-gradient(135deg, #E50914 0%, #B81D24 100%) !important;
         color: white !important;
         border: none !important;
-        padding: 12px 24px !important;
+        padding: 14px 24px !important; /* Larger tap target */
         border-radius: 8px !important;
         font-weight: 700 !important;
         font-size: 1rem !important;
-        letter-spacing: 0.5px;
+        width: 100% !important; /* Full width on mobile */
         transition: all 0.3s ease !important;
-        box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3) !important;
     }
-    .stButton > button:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 6px 20px rgba(229, 9, 20, 0.5) !important;
+
+    /* 📱 MOBILE RESPONSIVE MEDIA QUERIES */
+    @media (max-width: 768px) {
+        .main-header { font-size: 1.8rem; }
+        .sub-header { font-size: 1.2rem; padding-left: 8px; }
+        .metric-card { height: auto; padding: 15px; min-height: 100px; }
+        .section-card { padding: 16px; }
+        .stTabs [data-baseweb="tab"] { font-size: 0.8rem; padding: 0px 10px; height: 45px; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -165,7 +164,7 @@ st.markdown("""
 <div style='text-align: center; margin-bottom: 2rem; padding: 20px 0;'>
     <div style='font-size: 3rem; color: #E50914; font-weight: 900; letter-spacing: -2px; margin-bottom: 8px;'>N</div>
     <h1 class='main-header'>Netflix Customer Insights</h1>
-    <p style='color: #888; font-size: 1.1rem; font-weight: 500; margin-top: 8px;'>
+    <p style='color: #888; font-size: 1rem; font-weight: 500; margin-top: 8px; padding: 0 10px;'>
         Advanced Analytics • Churn Prediction • Personalized Experiences
     </p>
 </div>
@@ -186,14 +185,14 @@ with tab3:
     show_business_problem()
 
 # ==========================================
-# TAB 1: SINGLE ANALYSIS (Using st.form for better UX)
+# TAB 1: SINGLE ANALYSIS
 # ==========================================
 with tab1:
     st.markdown("<h3 class='sub-header'>Individual Customer Analysis</h3>", unsafe_allow_html=True)
     
-    # Using st.form prevents the app from recalculating on every single dropdown change!
     with st.form("analysis_form", clear_on_submit=False):
-        col1, col2, col3 = st.columns(3)
+        # Changed to 2 columns: stacks perfectly on mobile, looks great on desktop
+        col1, col2 = st.columns(2)
         
         with col1:
             st.markdown("**👤 Personal Details**")
@@ -203,24 +202,17 @@ with tab1:
             number_of_profiles = st.number_input("Number of Profiles", 1, 5, 1, key="profiles_single")
             
         with col2:
-            st.markdown("**💳 Subscription Details**")
+            st.markdown("**💳 Subscription & Engagement**")
             subscription_type = st.selectbox("Subscription Type", ["Basic", "Standard", "Premium"], key="sub_single")
             device = st.selectbox("Primary Device", ["TV", "Mobile", "Tablet", "Laptop"], key="device_single")
             payment_method = st.selectbox("Payment Method", ["Gift Card", "Credit Card", "Crypto", "Bank Transfer"], key="payment_single")
             favorite_genre = st.selectbox("Favorite Genre", ["Action", "Drama", "Horror", "Sci-Fi", "Comedy", "Romance"], key="genre_single")
-            
-        with col3:
-            st.markdown("**📈 Engagement Metrics**")
             watch_hours = st.number_input("Total Watch Hours", min_value=0.0, step=0.1, value=50.0, key="watch_single")
             avg_watch_time_per_day = st.number_input("Avg Watch Time (hrs)", min_value=0.0, step=0.1, value=2.5, key="avg_single")
             last_login_days = st.number_input("Days Since Last Login", 0, 60, 7, key="login_single")
         
-        # Centered Submit Button
-        col_btn1, col_btn2, col_btn3 = st.columns([1, 2, 1])
-        with col_btn2:
-            analyze_clicked = st.form_submit_button("🚀 ANALYZE CUSTOMER", use_container_width=True)
+        analyze_clicked = st.form_submit_button("🚀 ANALYZE CUSTOMER")
     
-    # Process results ONLY when the button is clicked
     if analyze_clicked:
         user_input = pd.DataFrame([[age, gender, subscription_type, watch_hours, last_login_days,
                                     region, device, payment_method, number_of_profiles,
@@ -229,38 +221,39 @@ with tab1:
                                          "region","device","payment_method","number_of_profiles",
                                          "avg_watch_time_per_day","favorite_genre"])
         try:
-            col1, col2 = st.columns(2)
+            # Stack results vertically on mobile by default
+            churn_result = predict_churn(user_input)
+            cluster_label = assign_cluster(user_input)
+            insight = cluster_insights.get(cluster_label, {"title": "Unknown", "description": "No info."})
+            
+            col1, col2 = st.columns(2) # Stacks to 1 column on mobile
             
             with col1:
-                cluster_label = assign_cluster(user_input)
-                insight = cluster_insights.get(cluster_label, {"title": "Unknown", "description": "No info."})
                 st.markdown(f"""
                 <div class='info-message'>
-                    <h4 style='color: #007BFF; margin-bottom: 12px; font-size: 1.1rem;'>🎯 CUSTOMER SEGMENT</h4>
-                    <p style='font-weight: 700; font-size: 1.2rem; margin-bottom: 8px; color: #fff;'>{insight['title']}</p>
-                    <p style='color: #CCC; line-height: 1.5;'>{insight['description']}</p>
+                    <h4 style='color: #007BFF; margin-bottom: 8px; font-size: 1rem;'>🎯 CUSTOMER SEGMENT</h4>
+                    <p style='font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; color: #fff;'>{insight['title']}</p>
+                    <p style='color: #CCC; font-size: 0.95rem; line-height: 1.4;'>{insight['description']}</p>
                 </div>
                 """, unsafe_allow_html=True)
 
             with col2:
-                churn_result = predict_churn(user_input)
                 churn_text = "HIGH CHURN RISK" if churn_result['predicted_class'] == 1 else "LOW CHURN RISK"
                 color = "#E50914" if churn_result['predicted_class'] == 1 else "#1DB954"
                 icon = "⚠️" if churn_result['predicted_class'] == 1 else "✅"
                 st.markdown(f"""
                 <div class='success-message' style='border-color: {color};'>
-                    <h4 style='color: {color}; margin-bottom: 12px; font-size: 1.1rem;'>📊 CHURN PREDICTION</h4>
-                    <p style='font-weight: 700; font-size: 1.3rem; color: {color}; margin-bottom: 8px;'>{icon} {churn_text}</p>
-                    <p style='color: #CCC; font-size: 1.1rem;'>Probability: <strong style='color: #fff;'>{churn_result['churn_probability']}%</strong></p>
+                    <h4 style='color: {color}; margin-bottom: 8px; font-size: 1rem;'>📊 CHURN PREDICTION</h4>
+                    <p style='font-weight: 700; font-size: 1.2rem; color: {color}; margin-bottom: 8px;'>{icon} {churn_text}</p>
+                    <p style='color: #CCC; font-size: 1rem;'>Probability: <strong style='color: #fff;'>{churn_result['churn_probability']}%</strong></p>
                 </div>
                 """, unsafe_allow_html=True)
 
-            # Recommendation
             recommendation = recommend_offer(cluster_label, churn_result['churn_probability'], subscription_type)
             st.markdown(f"""
             <div class='section-card'>
-                <h4 style='color: #E50914; margin-bottom: 12px; font-size: 1.1rem;'>🎁 RECOMMENDED ACTION</h4>
-                <p style='font-size: 1.05rem; font-weight: 500; color: #ddd; line-height: 1.6;'>{recommendation}</p>
+                <h4 style='color: #E50914; margin-bottom: 12px; font-size: 1rem;'>🎁 RECOMMENDED ACTION</h4>
+                <p style='font-size: 1rem; font-weight: 500; color: #ddd; line-height: 1.5;'>{recommendation}</p>
             </div>
             """, unsafe_allow_html=True)
             
@@ -276,7 +269,7 @@ with tab2:
     st.markdown("""
     <div class='section-card'>
         <h4 style='color: #E50914; margin-bottom: 15px; font-size: 1.1rem;'>📁 UPLOAD CUSTOMER DATA</h4>
-        <p style='color: #AAA; margin: 0;'>Upload a CSV file containing customer data for batch analysis and insights.</p>
+        <p style='color: #AAA; margin: 0; font-size: 0.95rem;'>Upload a CSV file containing customer data for batch analysis.</p>
     </div>
     """, unsafe_allow_html=True)
     
@@ -287,13 +280,13 @@ with tab2:
         
         st.markdown(f"""
         <div class='success-message'>
-            <h4 style='color: #1DB954; margin-bottom: 8px;'>✅ FILE UPLOADED SUCCESSFULLY</h4>
-            <p style='color: #CCC; margin: 0;'><strong>{len(df)}</strong> customer records loaded • <strong>{len(df.columns)}</strong> columns detected</p>
+            <h4 style='color: #1DB954; margin-bottom: 8px; font-size: 1rem;'>✅ FILE UPLOADED</h4>
+            <p style='color: #CCC; margin: 0; font-size: 0.9rem;'><strong>{len(df)}</strong> records • <strong>{len(df.columns)}</strong> columns</p>
         </div>
         """, unsafe_allow_html=True)
         
         with st.expander("📋 Original Data Preview", expanded=False):
-            st.dataframe(df.head(), width="stretch")
+            st.dataframe(df.head(), width="stretch") # Mobile friendly width
         
         cols = ["age", "gender", "subscription_type", "watch_hours", "last_login_days",
                 "region", "device", "payment_method", "number_of_profiles",
@@ -317,7 +310,6 @@ with tab2:
             status_text.text("🎯 Generating recommendations...")
             df['recommendation'] = df.apply(lambda row: recommend_offer(row['segment'], row['churn_prob'], row['subscription_type']), axis=1)
             progress_bar.progress(1.0)
-            
             status_text.text("✅ Analysis complete!")
 
         st.session_state.processed_batch_data = df
