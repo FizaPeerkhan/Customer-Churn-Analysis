@@ -18,15 +18,15 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# --- PREMIUM "ANTI-TACKY" DESIGN SYSTEM ---
+# --- PREMIUM MOBILE-FRIENDLY DESIGN SYSTEM ---
 st.markdown("""
 <style>
-    /* 1. Hide default Streamlit clutter */
+    /* Hide default Streamlit clutter */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
 
-    /* 2. Global Background & Typography */
+    /* Global Background & Typography */
     .stApp {
         background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
         color: #e0e0e0;
@@ -41,65 +41,88 @@ st.markdown("""
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }
 
-    /* 3. Premium Glassmorphism Cards */
+    /* COMPACT HEADER */
+    .compact-header {
+        text-align: center;
+        margin: 0.5rem 0 1rem 0;
+        padding: 0.5rem 0;
+    }
+    .compact-header .logo {
+        font-size: 1.8rem;
+        color: #E50914;
+        font-weight: 900;
+        letter-spacing: -2px;
+        margin: 0;
+        line-height: 1;
+    }
+    .compact-header h1 {
+        font-size: 1.5rem;
+        margin: 0.3rem 0 0.2rem 0;
+        color: #fff;
+    }
+    .compact-header p {
+        color: #888;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* Premium Glassmorphism Cards */
     .premium-card {
         background: rgba(25, 25, 25, 0.8);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 20px;
-        padding: 28px;
-        margin-bottom: 24px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
 
-    /* 4. FORCE STREAMLIT WIDGETS TO BE DARK & SLEEK */
-    /* Dropdowns */
+    /* FORCE STREAMLIT WIDGETS TO BE DARK & SLEEK */
     div[data-baseweb="select"] > div {
         background-color: #1a1a1a !important;
         border: 1px solid #333 !important;
         color: #fff !important;
-        border-radius: 10px !important;
-        min-height: 48px !important;
+        border-radius: 8px !important;
+        min-height: 44px !important;
     }
     div[data-baseweb="select"] > div:hover {
         border-color: #E50914 !important;
     }
-    /* Number Inputs */
     input[type="number"] {
         background-color: #1a1a1a !important;
         border: 1px solid #333 !important;
         color: #fff !important;
-        border-radius: 10px !important;
-        min-height: 48px !important;
-        font-size: 1rem !important;
+        border-radius: 8px !important;
+        min-height: 44px !important;
+        font-size: 0.95rem !important;
     }
     input[type="number"]:hover {
         border-color: #E50914 !important;
     }
-    /* Labels */
     label {
         color: #aaa !important;
-        font-size: 0.85rem !important;
+        font-size: 0.8rem !important;
         font-weight: 500 !important;
         text-transform: uppercase !important;
         letter-spacing: 0.5px !important;
     }
 
-    /* 5. Modern Underline Tabs */
+    /* Modern Underline Tabs */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 24px;
+        gap: 16px;
         background: transparent;
         border-bottom: 1px solid #333;
         padding-bottom: 0;
     }
     .stTabs [data-baseweb="tab"] {
-        height: 50px;
+        height: 44px;
         background: transparent !important;
         color: #888 !important;
         font-weight: 600;
         border: none !important;
         border-bottom: 2px solid transparent !important;
-        padding: 0 4px !important;
+        padding: 0 8px !important;
+        font-size: 0.9rem;
     }
     .stTabs [data-baseweb="tab"]:hover {
         color: #fff !important;
@@ -110,15 +133,15 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* 6. Premium Buttons */
+    /* Premium Buttons */
     .stButton > button {
         background: #E50914 !important;
         color: white !important;
         border: none !important;
-        padding: 14px 24px !important;
-        border-radius: 10px !important;
+        padding: 12px 20px !important;
+        border-radius: 8px !important;
         font-weight: 700 !important;
-        font-size: 1rem !important;
+        font-size: 0.95rem !important;
         width: 100% !important;
         transition: all 0.2s ease !important;
         box-shadow: 0 4px 15px rgba(229, 9, 20, 0.2) !important;
@@ -129,37 +152,42 @@ st.markdown("""
         box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4) !important;
     }
 
-    /* 7. Metric Cards */
+    /* Metric Cards */
     div[data-testid="stMetric"] {
         background: rgba(30, 30, 30, 0.5);
         border: 1px solid #333;
-        border-radius: 12px;
-        padding: 16px;
+        border-radius: 10px;
+        padding: 12px;
     }
     div[data-testid="stMetric"] label {
         color: #aaa !important;
-        font-size: 0.8rem !important;
+        font-size: 0.75rem !important;
     }
     div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
         color: #fff !important;
-        font-size: 1.8rem !important;
+        font-size: 1.5rem !important;
         font-weight: 700 !important;
     }
 
-    /* 8. Mobile Responsiveness */
+    /* 📱 MOBILE RESPONSIVE */
     @media (max-width: 768px) {
-        .premium-card { padding: 16px; border-radius: 12px; }
-        .stTabs [data-baseweb="tab"] { font-size: 0.8rem; }
+        .compact-header .logo { font-size: 1.5rem; }
+        .compact-header h1 { font-size: 1.2rem; }
+        .compact-header p { font-size: 0.75rem; }
+        .premium-card { padding: 14px; border-radius: 12px; }
+        .stTabs [data-baseweb="tab"] { font-size: 0.8rem; padding: 0 4px; }
+        label { font-size: 0.7rem !important; }
+        input[type="number"], div[data-baseweb="select"] > div { min-height: 40px !important; }
     }
 </style>
 """, unsafe_allow_html=True)
 
-# --- Clean Header ---
+# --- COMPACT HEADER ---
 st.markdown("""
-<div style='text-align: center; margin: 2rem 0 3rem 0;'>
-    <div style='font-size: 2.5rem; color: #E50914; font-weight: 900; letter-spacing: -2px;'>N</div>
-    <h1 style='font-size: 2rem; margin: 8px 0; color: #fff;'>Customer Insights</h1>
-    <p style='color: #888; font-size: 0.95rem; margin: 0;'>AI-Powered Churn Prediction & Segmentation</p>
+<div class='compact-header'>
+    <div class='logo'>N</div>
+    <h1>Customer Insights</h1>
+    <p>AI-Powered Churn Prediction</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -178,7 +206,7 @@ with tab3:
     show_business_problem()
 
 # ==========================================
-# TAB 1: SINGLE ANALYSIS (Premium Design)
+# TAB 1: SINGLE ANALYSIS
 # ==========================================
 with tab1:
     with st.container():
@@ -186,6 +214,7 @@ with tab1:
         st.markdown("### 🎯 Individual Customer Analysis")
         
         with st.form("analysis_form", clear_on_submit=False):
+            # Use 1 column on mobile, 2 on desktop via CSS (Streamlit handles this automatically with 2 cols)
             col1, col2 = st.columns(2)
             
             with col1:
@@ -221,7 +250,6 @@ with tab1:
             insight = cluster_insights.get(cluster_label, {"title": "Unknown", "desc": "No info."})
             recommendation = recommend_offer(cluster_label, churn_result['churn_probability'], subscription_type)
             
-            # Results in a premium card
             st.markdown("<div class='premium-card'>", unsafe_allow_html=True)
             col1, col2, col3 = st.columns(3)
             
@@ -232,8 +260,8 @@ with tab1:
             with col2:
                 churn_text = "High Risk" if churn_result['predicted_class'] == 1 else "Low Risk"
                 color = "#E50914" if churn_result['predicted_class'] == 1 else "#1DB954"
-                st.markdown(f"<p style='color:{color}; font-size:0.8rem; text-transform:uppercase; font-weight:600; margin:0;'>Churn Status</p>", unsafe_allow_html=True)
-                st.markdown(f"<p style='color:{color}; font-size:1.8rem; font-weight:700; margin:0;'>{churn_text}</p>", unsafe_allow_html=True)
+                st.markdown(f"<p style='color:{color}; font-size:0.75rem; text-transform:uppercase; font-weight:600; margin:0;'>Churn Status</p>", unsafe_allow_html=True)
+                st.markdown(f"<p style='color:{color}; font-size:1.5rem; font-weight:700; margin:0;'>{churn_text}</p>", unsafe_allow_html=True)
                 st.caption(f"Probability: {churn_result['churn_probability']}%")
                 
             with col3:
@@ -283,3 +311,4 @@ with tab2:
     if 'processed_batch_data' in st.session_state:
         df = st.session_state.processed_batch_data
         show_batch_results(df)
+        
