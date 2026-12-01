@@ -18,7 +18,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# --- PREMIUM MOBILE-FRIENDLY DESIGN SYSTEM ---
+# --- PREMIUM DESIGN SYSTEM (Sleek Inputs + Beautiful Result Cards) ---
 st.markdown("""
 <style>
     /* Hide default Streamlit clutter */
@@ -37,18 +37,15 @@ st.markdown("""
         letter-spacing: -0.5px;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }
-    p, label, span {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    }
 
     /* COMPACT HEADER */
     .compact-header {
         text-align: center;
-        margin: 0.5rem 0 1rem 0;
+        margin: 0.5rem 0 1.5rem 0;
         padding: 0.5rem 0;
     }
     .compact-header .logo {
-        font-size: 1.8rem;
+        font-size: 2rem;
         color: #E50914;
         font-weight: 900;
         letter-spacing: -2px;
@@ -56,25 +53,48 @@ st.markdown("""
         line-height: 1;
     }
     .compact-header h1 {
-        font-size: 1.5rem;
-        margin: 0.3rem 0 0.2rem 0;
+        font-size: 1.6rem;
+        margin: 0.4rem 0 0.2rem 0;
         color: #fff;
     }
     .compact-header p {
         color: #888;
-        font-size: 0.85rem;
+        font-size: 0.9rem;
         margin: 0;
     }
 
-    /* Premium Glassmorphism Cards */
+    /* Premium Glassmorphism Cards (For Form & Batch) */
     .premium-card {
         background: rgba(25, 25, 25, 0.8);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.05);
         border-radius: 16px;
-        padding: 20px;
-        margin-bottom: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* BEAUTIFUL RESULT CARDS */
+    .result-card {
+        border-radius: 12px;
+        padding: 22px;
+        margin: 16px 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .segment-card {
+        background: linear-gradient(145deg, #1a1a2a 0%, #141414 100%);
+        border: 1px solid #007BFF;
+        border-left: 5px solid #007BFF;
+    }
+    .churn-card {
+        background: linear-gradient(145deg, #1a2a1a 0%, #141414 100%);
+        border: 1px solid #1DB954;
+        border-left: 5px solid #1DB954;
+    }
+    .action-card {
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-left: 5px solid #FFD700;
     }
 
     /* FORCE STREAMLIT WIDGETS TO BE DARK & SLEEK */
@@ -85,9 +105,8 @@ st.markdown("""
         border-radius: 8px !important;
         min-height: 44px !important;
     }
-    div[data-baseweb="select"] > div:hover {
-        border-color: #E50914 !important;
-    }
+    div[data-baseweb="select"] > div:hover { border-color: #E50914 !important; }
+    
     input[type="number"] {
         background-color: #1a1a1a !important;
         border: 1px solid #333 !important;
@@ -96,9 +115,8 @@ st.markdown("""
         min-height: 44px !important;
         font-size: 0.95rem !important;
     }
-    input[type="number"]:hover {
-        border-color: #E50914 !important;
-    }
+    input[type="number"]:hover { border-color: #E50914 !important; }
+    
     label {
         color: #aaa !important;
         font-size: 0.8rem !important;
@@ -124,9 +142,6 @@ st.markdown("""
         padding: 0 8px !important;
         font-size: 0.9rem;
     }
-    .stTabs [data-baseweb="tab"]:hover {
-        color: #fff !important;
-    }
     .stTabs [aria-selected="true"] {
         color: #E50914 !important;
         border-bottom: 2px solid #E50914 !important;
@@ -149,35 +164,14 @@ st.markdown("""
     .stButton > button:hover {
         background: #ff0a16 !important;
         transform: translateY(-2px) !important;
-        box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4) !important;
-    }
-
-    /* Metric Cards */
-    div[data-testid="stMetric"] {
-        background: rgba(30, 30, 30, 0.5);
-        border: 1px solid #333;
-        border-radius: 10px;
-        padding: 12px;
-    }
-    div[data-testid="stMetric"] label {
-        color: #aaa !important;
-        font-size: 0.75rem !important;
-    }
-    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
-        color: #fff !important;
-        font-size: 1.5rem !important;
-        font-weight: 700 !important;
     }
 
     /* 📱 MOBILE RESPONSIVE */
     @media (max-width: 768px) {
         .compact-header .logo { font-size: 1.5rem; }
         .compact-header h1 { font-size: 1.2rem; }
-        .compact-header p { font-size: 0.75rem; }
-        .premium-card { padding: 14px; border-radius: 12px; }
+        .premium-card, .result-card { padding: 16px; }
         .stTabs [data-baseweb="tab"] { font-size: 0.8rem; padding: 0 4px; }
-        label { font-size: 0.7rem !important; }
-        input[type="number"], div[data-baseweb="select"] > div { min-height: 40px !important; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -214,7 +208,6 @@ with tab1:
         st.markdown("### 🎯 Individual Customer Analysis")
         
         with st.form("analysis_form", clear_on_submit=False):
-            # Use 1 column on mobile, 2 on desktop via CSS (Streamlit handles this automatically with 2 cols)
             col1, col2 = st.columns(2)
             
             with col1:
@@ -250,30 +243,42 @@ with tab1:
             insight = cluster_insights.get(cluster_label, {"title": "Unknown", "desc": "No info."})
             recommendation = recommend_offer(cluster_label, churn_result['churn_probability'], subscription_type)
             
-            st.markdown("<div class='premium-card'>", unsafe_allow_html=True)
-            col1, col2, col3 = st.columns(3)
+            # --- BEAUTIFUL RESULT CARDS ---
+            col1, col2 = st.columns(2)
             
             with col1:
-                st.metric("Segment", insight['title'])
-                st.caption(insight['desc'])
-                
+                st.markdown(f"""
+                <div class='result-card segment-card'>
+                    <h4 style='color: #007BFF; margin: 0 0 8px 0; font-size: 1.1rem;'>🎯 CUSTOMER SEGMENT</h4>
+                    <p style='font-weight: 700; font-size: 1.2rem; margin: 0 0 8px 0; color: #fff;'>{insight['title']}</p>
+                    <p style='color: #CCC; font-size: 0.95rem; margin: 0; line-height: 1.4;'>{insight['desc']}</p>
+                </div>
+                """, unsafe_allow_html=True)
+
             with col2:
-                churn_text = "High Risk" if churn_result['predicted_class'] == 1 else "Low Risk"
+                churn_text = "HIGH CHURN RISK" if churn_result['predicted_class'] == 1 else "LOW CHURN RISK"
                 color = "#E50914" if churn_result['predicted_class'] == 1 else "#1DB954"
-                st.markdown(f"<p style='color:{color}; font-size:0.75rem; text-transform:uppercase; font-weight:600; margin:0;'>Churn Status</p>", unsafe_allow_html=True)
-                st.markdown(f"<p style='color:{color}; font-size:1.5rem; font-weight:700; margin:0;'>{churn_text}</p>", unsafe_allow_html=True)
-                st.caption(f"Probability: {churn_result['churn_probability']}%")
+                icon = "⚠️" if churn_result['predicted_class'] == 1 else "✅"
+                # Dynamically change the border color of the churn card based on risk
+                border_style = f"border: 1px solid {color}; border-left: 5px solid {color};"
                 
-            with col3:
-                st.metric("Confidence", f"{100 - churn_result['churn_probability']:.1f}%" if churn_result['predicted_class'] == 0 else f"{churn_result['churn_probability']:.1f}%")
-                st.caption("Model certainty")
-                
-            st.markdown("---")
-            st.markdown(f"**🎁 Recommended Action:** {recommendation}")
-            st.markdown("</div>", unsafe_allow_html=True)
+                st.markdown(f"""
+                <div class='result-card churn-card' style='{border_style}'>
+                    <h4 style='color: {color}; margin: 0 0 8px 0; font-size: 1.1rem;'>📊 CHURN PREDICTION</h4>
+                    <p style='font-weight: 700; font-size: 1.3rem; color: {color}; margin: 0 0 8px 0;'>{icon} {churn_text}</p>
+                    <p style='color: #CCC; font-size: 1rem; margin: 0;'>Probability: <strong style='color: #fff;'>{churn_result['churn_probability']}%</strong></p>
+                </div>
+                """, unsafe_allow_html=True)
+
+            st.markdown(f"""
+            <div class='result-card action-card'>
+                <h4 style='color: #FFD700; margin: 0 0 12px 0; font-size: 1.1rem;'>🎁 RECOMMENDED ACTION</h4>
+                <p style='font-size: 1.05rem; font-weight: 500; color: #ddd; margin: 0; line-height: 1.5;'>{recommendation}</p>
+            </div>
+            """, unsafe_allow_html=True)
             
         except Exception as e:
-            st.error(f"Analysis error: {e}")
+            st.error(f"⚠️ Analysis error: {e}")
 
 # ==========================================
 # TAB 2: BATCH ANALYSIS
@@ -311,4 +316,3 @@ with tab2:
     if 'processed_batch_data' in st.session_state:
         df = st.session_state.processed_batch_data
         show_batch_results(df)
-        
