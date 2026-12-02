@@ -2,7 +2,7 @@
 
 A full-stack Data Science application that predicts customer churn, segments users using unsupervised learning, and provides personalized retention strategies. Built to solve real-world business problems in the streaming industry.
 
-🔗 **Live Demo:** [Netflix Customer Insights App](https://netflix-customerchurn-analysis.streamlit.app/)
+🔗 **Live Demo:** [Netflix Customer Insights App](https://netflix-customer-churn-analysis.streamlit.app/)
 
 ---
 
